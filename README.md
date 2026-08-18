@@ -36,6 +36,23 @@ Sau đó mở `http://localhost:8080` trong trình duyệt.
 
 Có thể triển khai (deploy) thư mục này lên bất kỳ dịch vụ static hosting nào (GitHub Pages, Netlify, Vercel static, Nginx...) vì không có bước build.
 
+## Đưa lên mạng ngay từ máy của bạn (Cloudflare Tunnel)
+
+Nếu muốn dùng chính máy tính của bạn làm "hosting" để người khác truy cập được qua Internet, không cần thuê server, không cần mở cổng router:
+
+1. **Cài `cloudflared`** (chỉ cần làm 1 lần):
+   - macOS: `brew install cloudflare/cloudflare/cloudflared`
+   - Windows: `winget install --id Cloudflare.cloudflared`
+   - Linux: xem hướng dẫn theo bản phân phối tại https://pkg.cloudflare.com/
+
+2. **Chạy script có sẵn trong repo** (vừa tự khởi động server, vừa mở tunnel):
+   - macOS/Linux: `./scripts/start-online.sh 8080`
+   - Windows (PowerShell): `.\scripts\start-online.ps1 -Port 8080`
+
+3. Script sẽ in ra một đường link dạng `https://xxxx-xxxx.trycloudflare.com` — gửi link này cho bất kỳ ai, họ mở lên là dùng được app, có sẵn HTTPS, không cần cấu hình thêm gì trên router.
+
+   > Đây là "quick tunnel" miễn phí, không cần tài khoản Cloudflare — chỉ hoạt động khi máy bạn đang bật và cửa sổ lệnh này còn chạy. Đóng cửa sổ = tắt link. Nếu muốn có **đường link cố định + gắn tên miền riêng**, cần thêm bước đăng nhập Cloudflare và tạo "named tunnel" — báo tôi nếu bạn có tên miền và muốn làm bước này.
+
 ## Cấu trúc thư mục
 
 ```
@@ -49,6 +66,7 @@ js/utils.js              Định dạng tiền tệ, ngày tháng, id, màu sắ
 js/components/           Thành phần dùng chung: shell (header/nav), modal, toast, biểu đồ, UI
 js/views/                Từng màn hình: dashboard, products, inventory, sales, orders, orderDetail,
                           customers, customerDetail, reports, stores, settings
+scripts/                 Script tự động chạy server + Cloudflare Tunnel để đưa app lên mạng
 ```
 
 ## Ghi chú

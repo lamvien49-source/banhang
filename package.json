@@ -1,0 +1,9 @@
+{
+  "name": "viet-phat-store-banhang",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ứng dụng quản lý bán hàng: kho, bán hàng, đơn hàng, khách hàng và công nợ. Web app thuần HTML/CSS/JS, không cần build, không phụ thuộc gói ngoài.",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
